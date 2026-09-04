@@ -1,0 +1,52 @@
+.amenities{
+    margin-top:50px;
+}
+
+.amenities h2{
+    margin-bottom:30px;
+      color: var(--text);
+}
+
+.amenities-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:22px;
+}
+
+.amenity-card{
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+
+    padding:20px;
+ background: var(--card);
+    border: 1px solid var(--border);
+    border-radius:18px;
+
+    transition:.3s;
+
+   
+}
+
+.amenity-card:hover{
+    transform:translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.amenity-icon{
+    font-size:30px;
+    color: var(--primary);
+    min-width:40px;
+}
+
+.amenity-card h3{
+    margin:0;
+    font-size:20px;
+     color: var(--text);
+}
+
+.amenity-card p{
+    margin-top:8px;
+    color: var(--text-light);
+    line-height:1.6;
+}

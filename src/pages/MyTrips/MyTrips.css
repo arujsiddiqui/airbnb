@@ -1,0 +1,259 @@
+.my-trips {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.my-trips h1 {
+  font-size: 44px;
+  margin-bottom: 35px;
+  color: var(--text);
+}
+
+/* ==========================
+   Empty State
+========================== */
+
+.no-trips {
+  text-align: center;
+  padding: 90px 20px;
+
+  background: var(--card);
+  border: 2px dashed var(--border);
+  border-radius: 20px;
+
+  color: var(--text);
+}
+
+.no-trips h2 {
+  font-size: 34px;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.no-trips p {
+  color: var(--text-light);
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.no-trips button {
+  background: #ff385c;
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 17px;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.no-trips button:hover {
+  background: #e61e4d;
+  transform: translateY(-3px);
+}
+
+/* ==========================
+   Trip Card
+========================== */
+
+.trip-card {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+
+  background: var(--card);
+
+  padding: 25px;
+
+  margin-bottom: 35px;
+
+  border-radius: 22px;
+  border: 1px solid var(--border);
+
+  box-shadow: var(--shadow);
+
+  transition: .3s;
+}
+
+.trip-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+}
+
+/* ==========================
+   Image
+========================== */
+
+.trip-image {
+  width: 320px;
+  height: 230px;
+
+  object-fit: cover;
+
+  border-radius: 18px;
+}
+
+/* ==========================
+   Info
+========================== */
+
+.trip-info {
+  flex: 1;
+}
+
+.trip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.trip-header h2 {
+  font-size: 38px;
+  color: var(--text);
+}
+
+.trip-price {
+  background: rgba(255,56,92,.15);
+  color: #ff385c;
+
+  padding: 8px 16px;
+
+  border-radius: 30px;
+
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.trip-info p {
+  margin: 10px 0;
+  color: var(--text-light);
+  font-size: 17px;
+}
+
+.trip-info h3 {
+  margin-top: 18px;
+  margin-bottom: 18px;
+
+  color: #ff385c;
+  font-size: 30px;
+}
+
+/* ==========================
+   Status Badge
+========================== */
+
+.status-badge {
+  display: inline-block;
+
+  margin-top: 10px;
+  margin-bottom: 15px;
+
+  background: rgba(24,169,87,.15);
+  color: #18a957;
+
+  padding: 8px 18px;
+
+  border-radius: 30px;
+
+  font-weight: bold;
+}
+
+/* ==========================
+   Buttons
+========================== */
+
+.trip-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.trip-buttons button {
+  border: none;
+  cursor: pointer;
+
+  padding: 13px 24px;
+
+  border-radius: 12px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  transition: .25s;
+}
+
+/* View Property */
+
+.trip-buttons button:first-child {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.trip-buttons button:first-child:hover {
+  background: var(--bg);
+  transform: translateY(-2px);
+}
+
+/* Cancel */
+
+.trip-buttons button:last-child {
+  background: #ff385c;
+  color: white;
+}
+
+.trip-buttons button:last-child:hover {
+  background: #e61e4d;
+  transform: translateY(-2px);
+}
+
+/* ==========================
+   Loading
+========================== */
+
+.loading-text {
+  text-align: center;
+  font-size: 26px;
+  margin-top: 80px;
+  color: var(--text-light);
+}
+
+/* ==========================
+   Mobile
+========================== */
+
+@media (max-width:900px) {
+
+  .trip-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .trip-image {
+    width: 100%;
+    height: 240px;
+  }
+
+  .trip-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .trip-header h2 {
+    font-size: 30px;
+  }
+
+  .trip-buttons {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .trip-buttons button {
+    width: 100%;
+  }
+}
+@media(max-width:600px){.my-trips{padding:24px 12px}.my-trips h1{font-size:32px}.trip-card{padding:16px;gap:18px}.trip-image{height:200px}.trip-header h2{font-size:24px;overflow-wrap:anywhere}.trip-info p{font-size:15px}.trip-info h3{font-size:24px}}

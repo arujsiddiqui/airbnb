@@ -1,0 +1,624 @@
+/* ===========================
+   GALLERY SECTION
+=========================== */
+
+.gallery-container{
+    margin-top:30px;
+    position:relative;
+}
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:16px;
+}
+
+.main-image-container{
+    overflow:hidden;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.main-image{
+    width:100%;
+    height:650px;
+    display:block;
+    object-fit:cover;
+    transition:transform .35s ease;
+}
+
+.main-image:hover{
+    transform:scale(1.03);
+}
+
+.side-images{
+    display:grid;
+    grid-template-rows:repeat(4,1fr);
+    gap:16px;
+}
+
+.side-image{
+    width:100%;
+    height:151px;
+    display:block;
+    object-fit:cover;
+    cursor:pointer;
+    border-radius:18px;
+
+    transition:
+    transform .25s ease,
+    box-shadow .25s ease;
+}
+
+.side-image:hover{
+    transform:scale(1.03);
+}
+
+.side-image.active{
+    border:4px solid var(--primary);
+    box-shadow:0 0 15px rgba(255,56,92,.35);
+}
+
+/* ===========================
+   SHOW BUTTON
+=========================== */
+
+.show-all-btn{
+
+    position:absolute;
+
+    right:20px;
+    bottom:20px;
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    padding:12px 18px;
+
+    border:none;
+    border-radius:12px;
+
+    background:var(--card);
+    color:var(--text);
+
+    font-weight:600;
+    cursor:pointer;
+
+    box-shadow:var(--shadow);
+
+    transition:.25s;
+
+    z-index:50;
+}
+
+.show-all-btn:hover{
+
+    background:var(--surface);
+
+    transform:translateY(-2px);
+
+}
+
+/* ===========================
+   MODAL
+=========================== */
+
+.gallery-modal{
+
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(0,0,0,.95);
+
+    backdrop-filter:blur(8px);
+
+    z-index:9999;
+
+    animation:fadeIn .25s ease;
+
+}
+
+.gallery-content{
+    position:relative;
+
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+
+    max-width:90vw;
+}
+/* ===========================
+   MODAL IMAGE
+=========================== */
+
+.modal-image-wrapper{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-bottom:25px;
+}
+
+.modal-image{
+    width:auto;
+    height:auto;
+
+    max-width:85vw;
+    max-height:65vh;
+
+    object-fit:contain;
+
+    border-radius:16px;
+
+    transition:transform .25s ease;
+}
+
+.modal-image:hover{
+
+    transform:scale(1.02);
+
+}
+
+/* ===========================
+   CLOSE BUTTON
+=========================== */
+
+.close-btn{
+
+    position:fixed;
+    top:20px;
+    right:20px;
+
+    width:52px;
+    height:52px;
+
+    border:none;
+    border-radius:50%;
+
+    background:rgba(255,255,255,.12);
+
+    color:#fff;
+
+    cursor:pointer;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:20px;
+
+    transition:.25s;
+
+    z-index:100;
+
+}
+
+.close-btn:hover{
+
+    background:rgba(255,255,255,.22);
+
+    transform:scale(1.08);
+
+}
+
+/* ===========================
+   IMAGE COUNTER
+=========================== */
+
+.image-counter{
+
+    position:absolute;
+
+    top:20px;
+    left:20px;
+
+    background:rgba(255,255,255,.12);
+
+    color:#fff;
+
+    padding:10px 16px;
+
+    border-radius:999px;
+
+    font-weight:600;
+
+    z-index:100;
+
+}
+
+/* ===========================
+   NAV BUTTONS
+=========================== */
+
+.nav-btn{
+
+    position:fixed;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+    width:60px;
+    height:60px;
+
+    border:none;
+    border-radius:50%;
+
+    background:rgba(255,255,255,.12);
+
+    color:#fff;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    cursor:pointer;
+
+    font-size:22px;
+
+    transition:.25s;
+
+    z-index:100;
+
+}
+
+.nav-btn:hover{
+
+    background:rgba(255,255,255,.25);
+
+    transform:translateY(-50%) scale(1.08);
+
+}
+
+.left{
+
+    left: 30px;
+
+}
+
+.right{
+
+    right:30px;
+
+}
+
+/* ===========================
+   THUMBNAILS
+=========================== */
+.modal-thumbnails{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+    margin-top:25px;
+
+    padding-bottom:10px;
+
+    overflow-x:auto;
+
+    max-width:85vw;
+
+}
+
+.modal-thumbnails::-webkit-scrollbar{
+
+    display:none;
+
+}
+
+.modal-thumb{
+
+    width:110px;
+    height:75px;
+
+    object-fit:cover;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    flex-shrink:0;
+
+    opacity:.65;
+
+    transition:.25s;
+
+}
+
+.modal-thumb:hover{
+
+    opacity:1;
+
+    transform:scale(1.05);
+
+}
+
+.modal-thumb.active{
+
+    opacity:1;
+
+    border:3px solid var(--primary);
+
+}
+
+/* ===========================
+   ANIMATION
+=========================== */
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:scale(.97);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:scale(1);
+
+    }
+
+}
+
+/* ===========================
+   TABLET
+=========================== */
+
+@media (max-width:1024px){
+
+.gallery-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.main-image{
+
+    height:480px;
+
+}
+
+.side-images{
+
+    grid-template-columns:repeat(4,1fr);
+    grid-template-rows:none;
+
+}
+
+.side-image{
+
+    height:120px;
+
+}
+
+.gallery-content{
+
+    width:96vw;
+    height:92vh;
+
+}
+
+.modal-image-wrapper{
+
+    padding:20px 70px 110px;
+
+}
+
+}
+
+/* ===========================
+   MOBILE
+=========================== */
+
+@media (max-width:768px){
+
+.gallery-container{
+
+    margin-top:20px;
+
+}
+
+.gallery-grid{
+
+    grid-template-columns:1fr;
+    gap:12px;
+
+}
+
+.main-image{
+
+    height:260px;
+
+    border-radius:16px;
+
+}
+
+.side-images{
+
+    grid-template-columns:repeat(4,1fr);
+    grid-template-rows:none;
+
+    gap:10px;
+
+}
+
+.side-image{
+
+    height:75px;
+
+    border-radius:12px;
+
+}
+
+.show-all-btn{
+
+    right:12px;
+    bottom:12px;
+
+    padding:10px 14px;
+
+    font-size:14px;
+
+}
+
+.gallery-content{
+
+    width:100vw;
+    height:100vh;
+
+}
+
+.modal-image-wrapper{
+
+    width:100%;
+    flex:1;
+
+    padding:20px 10px 95px;
+
+}
+
+.modal-image{
+
+    max-width:100%;
+    max-height:100%;
+
+}
+
+.modal-thumbnails{
+
+    justify-content:flex-start;
+
+    gap:8px;
+
+    padding:12px;
+
+}
+
+.modal-thumb{
+
+    width:70px;
+    height:50px;
+
+}
+
+.nav-btn{
+
+    width:46px;
+    height:46px;
+
+    font-size:18px;
+
+}
+
+.left{
+
+    left:10px;
+
+}
+
+.right{
+
+    right:10px;
+
+}
+
+.close-btn{
+
+    width:44px;
+    height:44px;
+
+    top:10px;
+    right:10px;
+
+}
+
+.image-counter{
+
+    top:12px;
+    left:12px;
+
+    font-size:14px;
+
+    padding:8px 12px;
+
+}
+
+}
+
+/* ===========================
+   SMALL PHONES
+=========================== */
+
+@media (max-width:480px){
+
+.main-image{
+
+    height:220px;
+
+}
+
+.modal-image-wrapper{
+
+    padding:15px 8px 90px;
+
+}
+
+.modal-thumb{
+
+    width:60px;
+    height:45px;
+
+}
+
+}
+
+/* ===========================
+   TOUCH DEVICES
+=========================== */
+
+@media (hover:none){
+
+.main-image:hover,
+.side-image:hover,
+.modal-image:hover,
+.modal-thumb:hover,
+.nav-btn:hover,
+.close-btn:hover,
+.show-all-btn:hover{
+
+    transform:none;
+
+}
+
+}
+
+/* ===========================
+   DARK MODE
+=========================== */
+
+.gallery-modal{
+
+    color:white;
+
+}
+
+.close-btn,
+.nav-btn,
+.image-counter{
+
+    backdrop-filter:blur(10px);
+
+}
